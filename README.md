@@ -13,7 +13,7 @@ Le kit de travail de Psyklub pour Claude Code : sessions, état du projet, journ
 | Skill | Quand |
 |---|---|
 | `/psy-kit:start-session` | « on reprend » : repart de STATE.md, note le commit de départ, ouvre l'entrée du journal |
-| `/psy-kit:end-session` | « on s'arrête » : bilan, journal, STATE.md réécrit, savoir rangé, commit après oui |
+| `/psy-kit:end-session` | « on s'arrête » : bilan, journal, STATE.md réécrit, savoir rangé, commit et push, sans aucune question |
 | `/psy-kit:new-project` | crée un projet psy-kit ou l'adopte dans un projet existant |
 | `/psy-kit:remember` | « retiens que… » : range un fait au bon endroit |
 
