@@ -54,6 +54,12 @@ en français : les noms (fichiers, dossiers, titres, étiquettes), le code et le
 - **Check** : toute valeur attendue modifiée renvoie à une ligne de spec.
 - **Anti-pattern** : aligner le test sur ce que fait le code pour obtenir du vert.
 
+## Two test tiers
+- **Trigger** : on lance les tests d'un projet dont la vérification complète dépasse la minute.
+- **Action** : pendant le travail, le palier rapide : les tests des domaines touchés, sans les garanties larges. À la clôture et avant une fusion, le palier complet. Le projet donne ses deux commandes dans son CLAUDE.md. Les garanties larges (déterminisme, balayage de graines, parité entre deux implémentations, parcours complet de l'app, scans du code) vont dans le palier de fin ; un test d'une seule règle reste dans le rapide, quitte à l'alléger. Pour aller plus vite, mesurer d'abord où part le temps (frais fixes de l'outil, tests lents, machine chargée par une autre session) avant de toucher aux tests.
+- **Check** : chaque clôture a lancé le palier complet ; pendant le travail, aucune suite complète pour un petit changement.
+- **Anti-pattern** : trois minutes de tests pour une ligne changée ; supprimer des tests pour gagner du temps sans avoir mesuré.
+
 ## Fix at the source
 - **Trigger** : un composant partagé (fonction utilitaire, service, store) fait mal son travail à un endroit.
 - **Action** : corriger le composant partagé, pas compenser là où le symptôme se voit.

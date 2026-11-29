@@ -29,8 +29,8 @@ Pour chaque étape annoncée à l'ouverture : faite, partielle ou pas faite, ave
 fichier, commande lancée et son résultat). Ce qui n'est pas prouvé est noté « partielle » ou « pas
 faite » dans le journal et repris dans les Next steps, sans poser de question.
 
-Si le projet a des tests et que du code a changé, les lancer une fois ; le résultat va dans le
-journal. Un échec ne bloque pas la clôture : il devient la première Next step.
+Si le projet a des tests et que du code a changé, lancer une fois le palier complet (la commande de
+clôture donnée par son CLAUDE.md, sinon tous les tests) ; le résultat va dans le journal. Un échec ne bloque pas la clôture : il devient la première Next step.
 
 ### 4. Write everything
 - **Journal** : clore l'entrée du jour : ce qui a été fait, les décisions et leur raison, les mesures,
