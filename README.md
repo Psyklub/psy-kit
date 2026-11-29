@@ -16,6 +16,7 @@ Le kit de travail de Psyklub pour Claude Code : sessions, état du projet, journ
 | `/psy-kit:end-session` | « on s'arrête » : bilan, journal, STATE.md réécrit, savoir rangé, commit et push, sans aucune question |
 | `/psy-kit:new-project` | crée un projet psy-kit ou l'adopte dans un projet existant |
 | `/psy-kit:remember` | « retiens que… » : range un fait au bon endroit |
+| `/psy-kit:plan` | « range l'Inbox » : idées vers les Notes des sujets, demandes vers Tasks, puis tâches du jour proposées (profil Notion) |
 
 ## Project files
 
