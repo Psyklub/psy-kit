@@ -1,6 +1,6 @@
 ---
 name: end-session
-description: Ferme la session en cours d'un projet psy-kit, sans rien demander : bilan des changements depuis le départ, entrée de JOURNAL.md close, STATE.md réécrit, savoir appris rangé au bon endroit, commit et push. À utiliser quand l'auteur dit « on s'arrête », « on ferme », « c'est bon pour aujourd'hui », « fin de session », « on clôt », ou tape /psy-kit:end-session.
+description: Ferme la session en cours d'un projet psy-kit, sans rien demander : bilan des changements depuis le départ, entrée de JOURNAL.md close, STATE.md mis à jour, savoir appris rangé au bon endroit, commit et push. À utiliser quand l'auteur dit « on s'arrête », « on ferme », « c'est bon pour aujourd'hui », « fin de session », « on clôt », ou tape /psy-kit:end-session.
 ---
 
 # End session
@@ -9,11 +9,18 @@ Ferme la session de bout en bout, sans aucune question. Lancer ce skill vaut acc
 qu'il fait : écrire le journal, STATE.md, les docs et la mémoire, commiter et pousser. L'auteur n'a
 plus rien à faire ensuite. Ne s'arrêter que sur un blocage réel (voir « Stop only if »).
 
+La clôture tourne quand la conversation est à son plus long : chaque appel d'outil coûte cher.
+Viser une dizaine d'appels. Ne jamais lire en entier `JOURNAL.md`, ni un `STATE.md` long : ils
+peuvent peser des centaines de Ko. Ce que la session a fait est déjà dans la conversation.
+
 ## Steps
 
 ### 1. Load the session
 Lire `.session.json` (sujet, départ, baseline). S'il manque, aucune session n'a été enregistrée :
 partir de l'entrée du jour de `JOURNAL.md` et de `git status`, sans le signaler.
+
+Pour lire l'entrée du jour : trouver sa ligne de titre (`grep -n "^## <date>" JOURNAL.md`), puis lire
+à partir de cette ligne seulement.
 
 ### 2. What changed
 - `git diff --stat <baseline>` : tout ce qui a changé depuis le départ, commité ou non.
@@ -31,15 +38,27 @@ faite » dans le journal et repris dans les Next steps, sans poser de question.
 
 Si le projet a des tests et que du code a changé, lancer une fois le palier complet (la commande de
 clôture donnée par son CLAUDE.md, sinon tous les tests) ; le résultat va dans le journal. Un échec ne bloque pas la clôture : il devient la première Next step.
+Ne pas le relancer si le palier complet est déjà passé dans cette session après le dernier changement
+de code : reprendre ce résultat. Ne garder de la sortie que le bilan et les échecs (`tail`, filtre),
+jamais le log entier.
 
 ### 4. Write everything
 - **Journal** : clore l'entrée du jour : ce qui a été fait, les décisions et leur raison, les mesures,
-  ce qui a échoué et ce qu'on en retient.
-- **STATE.md** : le réécrire entièrement, jamais compléter par le bas. Le paragraphe de tête dit où en
-  est le projet ; chaque sujet dit où il en est, ses « Next steps » (la première permet de reprendre
-  proprement) et ses « Open questions ». Retirer ce qui est fait. Ajouter les sujets évoqués pendant la
-  session mais pas traités, dans le sujet qui les concerne plutôt que dans un nouveau.
-- **Knowledge** : écrire chaque chose durable apprise à sa destination :
+  ce qui a échoué et ce qu'on en retient. Si l'entrée est la dernière du fichier, ajouter la suite à la
+  fin (`cat >> JOURNAL.md <<'EOF'`) sans relire le fichier ; sinon, modifier l'entrée là où elle est,
+  après n'avoir lu qu'elle.
+- **STATE.md** : le tenir à jour sur place, jamais compléter par le bas. Ne toucher qu'au paragraphe de
+  tête (où en est le projet) et aux sujets travaillés ou évoqués pendant la session ; les autres
+  sujets ne bougent pas. Lire seulement ces passages (`grep -n "^## " STATE.md`, puis lecture par
+  plage) et les modifier un par un. Chaque sujet touché dit où il en est, ses « Next steps » (la
+  première permet de reprendre proprement) et ses « Open questions ». Retirer ce qui est fait. Un sujet
+  évoqué mais pas traité va dans le sujet qui le concerne plutôt que dans un nouveau. Ne réécrire le
+  fichier entier que s'il fait moins de 15 000 caractères.
+  Au-delà de 40 000 caractères, ne pas le ranger pendant la clôture (trop cher) : le signaler dans le
+  message final et proposer une session de rangement.
+- **Knowledge** : seulement s'il y a quelque chose de durable. Sinon, sauter ce point sans rien lire.
+  Pour trouver un doc existant, chercher par mot-clé (`grep -ril`) au lieu de lire les docs. Écrire
+  chaque chose durable apprise à sa destination :
 
 | Ce qu'on a appris | Destination |
 |---|---|

@@ -6,7 +6,7 @@ méthode (STATE.md, JOURNAL.md, docs/decisions/).
 ## How we work
 
 - Ouvrir une session : `/psy-kit:start-session`, ou dire « on reprend ». La fermer : `/psy-kit:end-session`, ou dire « on s'arrête ».
-- `STATE.md` : où on en est. Réécrit à chaque fin de session, jamais complété par le bas.
+- `STATE.md` : où on en est. Mis à jour sur place à chaque fin de session (sujets touchés seulement), jamais complété par le bas.
 - `JOURNAL.md` : une entrée par session, la plus récente en bas.
 - `docs/decisions/` : les choix faits, avec les options écartées. Ne pas re-trancher un choix écrit là.
 

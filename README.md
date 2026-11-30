@@ -13,7 +13,7 @@ Le kit de travail de Psyklub pour Claude Code : sessions, état du projet, journ
 | Skill | Quand |
 |---|---|
 | `/psy-kit:start-session` | « on reprend » : repart de STATE.md, note le commit de départ, ouvre l'entrée du journal |
-| `/psy-kit:end-session` | « on s'arrête » : bilan, journal, STATE.md réécrit, savoir rangé, commit et push, sans aucune question |
+| `/psy-kit:end-session` | « on s'arrête » : bilan, journal, STATE.md mis à jour, savoir rangé, commit et push, sans aucune question |
 | `/psy-kit:new-project` | crée un projet psy-kit ou l'adopte dans un projet existant |
 | `/psy-kit:remember` | « retiens que… » : range un fait au bon endroit |
 | `/psy-kit:plan` | « range l'Inbox » : idées vers les Notes des sujets, demandes vers Tasks, puis daily-plan (profil Notion) |
@@ -24,7 +24,7 @@ Le kit de travail de Psyklub pour Claude Code : sessions, état du projet, journ
 | Fichier | Rôle |
 |---|---|
 | `CLAUDE.md` | ce qu'est le projet, la stack, la carte des dossiers |
-| `STATE.md` | où on en est ; réécrit à chaque fin de session |
+| `STATE.md` | où on en est ; mis à jour sur place à chaque fin de session |
 | `JOURNAL.md` | une entrée par session, la plus récente en bas |
 | `docs/decisions/` | les choix faits, avec les options écartées |
 | `.session.json` | la session ouverte (ignoré par git) |

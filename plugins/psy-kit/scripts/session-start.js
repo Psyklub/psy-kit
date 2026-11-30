@@ -81,7 +81,7 @@ function stripFrontmatter(text) {
 // Keeps the head of a text; says where the rest is.
 function clipHead(text, limit, file) {
   if (text.length <= limit) return text;
-  return `${text.slice(0, limit).trimEnd()}\n\n[... cut here: read ${file} for the rest]`;
+  return `${text.slice(0, limit).trimEnd()}\n\n[... cut here: the rest of ${file} is long; list its sections (grep -n "^## " ${file}) and read only the one you need, never the whole file]`;
 }
 
 // Keeps the head and the tail: a journal entry opens with its title and ends
@@ -90,7 +90,7 @@ function clipMiddle(text, limit, file) {
   if (text.length <= limit) return text;
   const head = Math.floor(limit * 0.4);
   const tail = limit - head;
-  return `${text.slice(0, head).trimEnd()}\n\n[... middle cut: read ${file} for it]\n\n${text.slice(-tail).trimStart()}`;
+  return `${text.slice(0, head).trimEnd()}\n\n[... middle cut: read only this entry of ${file}, from its heading, never the whole file]\n\n${text.slice(-tail).trimStart()}`;
 }
 
 // The last "## " section of the journal, ignoring headings inside code fences.

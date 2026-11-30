@@ -12,7 +12,9 @@ Ouvre une session sans rien faire retaper à l'auteur. La session se ferme avec 
 ### 1. Context
 Le hook d'ouverture a déjà fourni les règles, STATE.md et la dernière entrée de JOURNAL.md. S'ils
 manquent (hook inactif), lire soi-même `CLAUDE.md`, `STATE.md`, puis la dernière entrée de `JOURNAL.md`.
-Trois lectures, pas plus.
+Trois lectures, pas plus. Le hook fournit déjà ces fichiers : ne pas les relire. Ne jamais lire
+`JOURNAL.md` en entier : trouver la dernière ligne `## ` (`grep -n "^## " JOURNAL.md | tail -1`) et lire
+à partir d'elle. Un `STATE.md` long se lit par sujet, pas en entier.
 
 Pas de `STATE.md` à la racine : ce n'est pas un projet psy-kit. Le dire en une ligne et proposer
 `/psy-kit:new-project`.
