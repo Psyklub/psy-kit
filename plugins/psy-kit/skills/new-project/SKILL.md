@@ -47,7 +47,9 @@ Si `git config user.email` du dépôt diffère, proposer de la poser localement
 ### 7. Keep other session kits out
 Lire `enabledPlugins` dans `~/.claude/settings.json`. Si un autre plugin activé fournit lui aussi des
 skills de session (start-session, end-session…), proposer de le désactiver dans ce projet seulement,
-via `.claude/settings.local.json` :
+via `.claude/settings.local.json`. Faire de même pour les plugins sans rapport avec la stack du projet
+(un moteur ou un outil de design que le projet n'utilise pas) : leurs skills sont listés à chaque
+appel et alourdissent toute la session.
 ```json
 { "enabledPlugins": { "<plugin>@<marketplace>": false } }
 ```
