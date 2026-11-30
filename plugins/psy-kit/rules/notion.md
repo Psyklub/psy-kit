@@ -23,7 +23,7 @@ Structure d'un projet :
 - **Page racine** : « In short », puis 📝 Notes et 💡 Ideas, la liste des sujets, la base Tasks, le lien vers le brouillon.
 - **Une page officielle par grand sujet** : « In short », puis le contenu validé. Une seule sous-page, 💡 Ideas, qui contient la sous-page 📝 Notes.
 - **Racine / 📝 Notes** : une zone « Inbox » pour écrire vite sans sujet, puis les Notes de chaque sujet. **Racine / 💡 Ideas** : les Ideas de chaque sujet. Ce sont des blocs synchronisés : écrire à la racine ou dans le sujet revient au même.
-- **Base Tasks** : sujet, statut (Backlog, This week, In progress, Done), taille (S, M, L), type.
+- **Base Tasks** : sujet, statut (Backlog, This week, Today, In progress, Done), taille (S, M, L), type ; Day et Order pour la liste du jour (skill `daily-plan`, vue « Today »).
 - **Page « (brouillon) »** : l'ancien contenu gardé tel quel, vidé au fil du rangement.
 
 ## Read the subject before coding
@@ -34,7 +34,7 @@ Structure d'un projet :
 
 ## Tasks follow the work
 - **Trigger** : une tâche de la base Tasks est commencée, livrée, ou un travail nouveau apparaît.
-- **Action** : passer la tâche en In progress au départ et en Done une fois commitée et testée. Un travail découvert en route devient une tâche (sujet, taille, statut Backlog) plutôt qu'une ligne dans le dépôt. Ne pas toucher aux tâches qu'une autre session a en cours.
+- **Action** : prendre les tâches « Today » dans l'ordre d'Order quand il y en a. Passer la tâche en In progress au départ et en Done une fois commitée et testée. Un travail découvert en route devient une tâche (sujet, taille, statut Backlog) plutôt qu'une ligne dans le dépôt. Ne pas toucher aux tâches qu'une autre session a en cours.
 - **Check** : la base Tasks et le dépôt disent la même chose à la fin de la session.
 - **Anti-pattern** : un BACKLOG.md ou une liste TODO dans le dépôt à côté de la base Tasks.
 

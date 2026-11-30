@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Passe de production dans Notion pour un projet psy-kit : vide l'Inbox (les idées vont dans les 📝 Notes des sujets, les demandes claires deviennent des tâches), puis propose les tâches du jour en liste numérotée et passe en « This week » celles que l'auteur choisit. À utiliser quand l'auteur dit « range l'Inbox », « prends ce qu'il y a dans Notion », « range les notes dans les tâches », « propose-moi des tâches pour aujourd'hui », « session prod », ou tape /psy-kit:plan.
+description: Passe de production dans Notion pour un projet psy-kit : vide l'Inbox (les idées vont dans les 📝 Notes des sujets, les demandes claires deviennent des tâches), puis enchaîne sur daily-plan pour organiser la journée. À utiliser quand l'auteur dit « range l'Inbox », « prends ce qu'il y a dans Notion », « range les notes dans les tâches », « session prod », ou tape /psy-kit:plan.
 ---
 
 # Plan
@@ -52,16 +52,10 @@ tâche liée par son id). Créer toutes les tâches en un seul appel.
 Retirer de l'Inbox chaque entrée rangée, image comprise ; ne garder que les entrées hors projet.
 Vérifier une page modifiée en la relisant seulement quand elle porte une image recopiée.
 
-### 6. Propose today's tasks
-Liste numérotée de 6 à 8 tâches, une ligne chacune, en mots simples : `N. KASE-xx : ce qu'on verra
-changer`. Choisir d'abord les petites tâches (S) qui se font en série, les nouvelles du jour comprises,
-puis ce qui reste en « This week » ; laisser les tâches « In progress » (une autre session les tient)
-et celles qui demandent une conception. L'auteur répond par numéros.
-
-### 7. Apply the choice
-Passer en « This week » les tâches choisies. Si l'auteur dit de les faire (« go », « fais-les en
-série ») : ouvrir une session avec `start-session` et les enchaîner, une tâche après l'autre.
+### 6. Plan the day
+Enchaîner sur le skill `daily-plan` : il propose les tâches du jour dans l'ordre, nouvelles tâches
+comprises, et les passe en « Today » une fois choisies.
 
 ## Report
-Cinq lignes au plus avant la liste : combien de tâches créées (ids), où sont allées les idées, les
-doublons, ce qui reste dans l'Inbox et pourquoi.
+Cinq lignes au plus avant la liste du jour : combien de tâches créées (ids), où sont allées les idées,
+les doublons, ce qui reste dans l'Inbox et pourquoi.
