@@ -23,7 +23,7 @@ Structure d'un projet :
 - **Page racine** : « In short », puis 📝 Notes et 💡 Ideas, la liste des sujets, la base Tasks, le lien vers le brouillon.
 - **Une page officielle par grand sujet** : « In short », puis le contenu validé. Une seule sous-page, 💡 Ideas, qui contient la sous-page 📝 Notes.
 - **Racine / 📝 Notes** : une zone « Inbox » pour écrire vite sans sujet, puis les Notes de chaque sujet. **Racine / 💡 Ideas** : les Ideas de chaque sujet. Ce sont des blocs synchronisés : écrire à la racine ou dans le sujet revient au même.
-- **Base Tasks** : sujet, statut (Backlog, This week, Today, In progress, Done), taille (S, M, L), type ; Day et Order pour la liste du jour (skill `daily-plan`, vue « Today »).
+- **Base Tasks** : sujet, statut (Backlog, This week, Today, In progress, Done), taille (S, M, L), type ; Day et Order pour la liste du jour (skill `daily-plan`, vue « Today ») ; Session (texte) : la session qui tient la tâche, vide si personne. Si la propriété Session manque, la créer en un appel et le dire en une ligne.
 - **Page « (brouillon) »** : l'ancien contenu gardé tel quel, vidé au fil du rangement.
 
 ## Read the subject before coding
@@ -32,9 +32,15 @@ Structure d'un projet :
 - **Check** : chaque fonctionnalité commencée suit une lecture de sa page.
 - **Anti-pattern** : coder de mémoire une règle que la page a changée depuis.
 
+## Claim the task first
+- **Trigger** : une session prend une tâche de la base Tasks, ou annonce qu'elle va la prendre (l'auteur a choisi ses numéros, « go »).
+- **Action** : avant toute lecture de code, relire la tâche dans Notion. Session remplie par une autre session : ne pas la prendre, le dire en une ligne. Sinon : statut In progress et Session = `<sujet de la session> — AAAA-MM-JJ HH:MM`, en un appel pour toutes les tâches prises d'un coup. Rendre la tâche (Session vidée) quand elle passe en Done, quand l'auteur la retire, et à la fin de la session pour chaque tâche pas finie, qui reste In progress.
+- **Check** : chaque tâche travaillée porte la Session de cette session ; à la clôture, plus aucune tâche ne porte son nom.
+- **Anti-pattern** : coder une tâche sans l'avoir prise dans Notion ; deux sessions sur la même tâche ; une Session laissée remplie après la clôture.
+
 ## Tasks follow the work
 - **Trigger** : une tâche de la base Tasks est commencée, livrée, ou un travail nouveau apparaît.
-- **Action** : prendre les tâches « Today » dans l'ordre d'Order quand il y en a. Passer la tâche en In progress au départ et en Done une fois commitée et testée. Un travail découvert en route devient une tâche (sujet, taille, statut Backlog) plutôt qu'une ligne dans le dépôt. Ne pas toucher aux tâches qu'une autre session a en cours.
+- **Action** : prendre les tâches « Today » dans l'ordre d'Order quand il y en a. Passer la tâche en In progress au départ et en Done une fois commitée et testée. Un travail découvert en route devient une tâche (sujet, taille, statut Backlog) plutôt qu'une ligne dans le dépôt. Ne pas toucher aux tâches dont la Session est remplie par une autre session ; une tâche In progress à Session vide est libre.
 - **Check** : la base Tasks et le dépôt disent la même chose à la fin de la session.
 - **Anti-pattern** : un BACKLOG.md ou une liste TODO dans le dépôt à côté de la base Tasks.
 

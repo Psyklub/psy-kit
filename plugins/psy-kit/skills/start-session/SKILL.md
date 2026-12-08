@@ -30,6 +30,9 @@ Si `.session.json` existe à la racine, une session précédente n'a pas été f
   « Autre chose ».
 - Ne jamais demander à l'auteur de redécrire ce que STATE.md dit déjà.
 
+Profil Notion : si le sujet est une ou plusieurs tâches de la base Tasks, les prendre tout de suite
+(règle « Claim the task first »), avant le point 4.
+
 ### 4. Where we are
 En cinq lignes au plus : où en est le sujet, et la première étape. Signaler les « Open questions »
 qui la bloquent.

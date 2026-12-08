@@ -30,8 +30,8 @@ sur Today et triée par Order. Le dire en une ligne.
 ### 3. Sort what is there
 - **Fait aujourd'hui** : « Done » avec Day aujourd'hui.
 - **Reste d'un autre jour** : « Today » avec un Day passé.
-- **En cours** : « In progress ». Une tâche en cours dans une autre session reste à elle : la citer,
-  ne pas la proposer.
+- **En cours** : Session remplie. Elle reste à la session qui la tient : la citer, ne pas la proposer.
+  Une tâche In progress à Session vide est libre et compte parmi les candidates.
 - **Candidates** : « Today » du jour, puis « This week », puis le Backlog.
 
 ### 4. Propose the day
@@ -58,7 +58,8 @@ Mettre à jour toutes les tâches en un minimum d'appels, puis donner le lien de
 ### 6. Work the list
 Si l'auteur dit de les faire (« go », « fais-les en série ») : ouvrir une session avec `start-session`
 et prendre les tâches dans l'ordre d'Order. Chaque tâche suit la règle « Tasks follow the work » du
-profil Notion (In progress au départ, Done une fois commitée et testée ; Day ne change pas).
+profil Notion : prise d'abord (règle « Claim the task first » : In progress et Session remplie), Done une
+fois commitée et testée, Session vidée ; Day ne change pas.
 
 ## Running it again
 Un nouveau passage dans la journée refait les étapes 1, 3, 4 et 5 : les tâches finies sont sorties

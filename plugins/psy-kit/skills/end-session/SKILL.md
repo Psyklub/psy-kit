@@ -1,6 +1,6 @@
 ---
 name: end-session
-description: Ferme la session en cours d'un projet psy-kit, sans rien demander : bilan des changements depuis le départ, entrée de JOURNAL.md close, STATE.md mis à jour, savoir appris rangé au bon endroit, commit et push. À utiliser quand l'auteur dit « on s'arrête », « on ferme », « c'est bon pour aujourd'hui », « fin de session », « on clôt », ou tape /psy-kit:end-session.
+description: Ferme la session en cours d'un projet psy-kit, sans autre question que les features à garder : bilan des changements depuis le départ, entrée de JOURNAL.md close, STATE.md mis à jour, savoir appris rangé au bon endroit, commit et push. À utiliser quand l'auteur dit « on s'arrête », « on ferme », « c'est bon pour aujourd'hui », « fin de session », « on clôt », ou tape /psy-kit:end-session.
 ---
 
 # End session
@@ -72,9 +72,12 @@ Passer aussi en revue les corrections que l'auteur a faites pendant la session s
 travailler : celles qui doivent changer les sessions suivantes sont écrites de la même façon. Dans le
 doute sur la portée d'une correction, la ranger dans le projet plutôt que dans la mémoire.
 
-- **Features** : si le CLAUDE.md du projet déclare un registre de features, y ajouter les features
-  apparues (Proto ou Final) ou passées de Proto à Final pendant la session, d'après le diff et le
-  journal (date de la session, commit d'étape quand il existe).
+- **Features** : si le CLAUDE.md du projet déclare un registre de features, ne rien y ajouter d'office :
+  lister en numéros les changements visibles de la session (d'après le diff et le journal) et demander
+  à l'auteur lesquels méritent une entrée. N'écrire que celles qu'il choisit (date de la session,
+  commit d'étape quand il existe). C'est la seule question de la clôture.
+- **Notion** (profil Notion) : rendre les tâches prises par cette session (règle « Claim the task
+  first ») : Done si commitées et testées, sinon In progress ; Session vidée dans les deux cas.
 
 ### 5. Commit and push
 - Identité git : si le hook a signalé un écart, poser `user.email` local à la valeur de
