@@ -75,6 +75,7 @@ en français : les noms (fichiers, dossiers, titres, étiquettes), le code et le
 ## Tool first
 - **Trigger** : au démarrage d'une tâche qui touche un domaine spécialisé (une fois par tâche, pas à chaque message, pas pour le travail courant dans le code du projet).
 - **Action** : regarder d'abord les skills installés. Si rien ne convient, chercher avec find-skills en termes génériques, sans jamais mettre un nom de projet dans la requête, puis proposer en une ligne : nom, source, nombre d'installations. Lire un skill avant de l'installer, l'installer au niveau du projet, et seulement après un oui. À la création d'un projet ou quand sa stack change, proposer l'analyse de claude-code-setup. Si rien ne convient, ne rien dire.
+- **Shader, texture, material** : aller d'abord voir les bruits de PsyLab (Shader > Noise ; dépôt `psy`, `psy_shader/data/noise/`) avant d'en faire un. 512 par défaut, 256 si vu petit.
 - **Check** : une tâche spécialisée a été précédée d'un coup d'œil aux outils ; aucune installation sans oui.
 - **Anti-pattern** : refaire à la main ce qu'un skill fait déjà ; un paragraphe pour annoncer qu'on n'a rien trouvé.
 
